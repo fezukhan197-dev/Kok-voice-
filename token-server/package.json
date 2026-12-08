@@ -1,0 +1,19 @@
+{
+  "name": "kok-voice-token-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authenticated Agora RTC token server for KOK Voice Chat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "agora-token": "^2.0.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user account, wallet coins, VIP tier, and profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Permanent Firebase Auth UID" },
+        "kokDisplayId": { "type": "string", "description": "8-digit public KOK display ID" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUri": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "BUSY", "OFFLINE"] },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "vipTier": { "type": "string", "enum": ["NONE", "VIP", "SVIP"] },
+        "lastDailyClaimAt": { "type": "integer" },
+        "redeemedInviteCode": { "type": "string" },
+        "authProvider": { "type": "string", "enum": ["GOOGLE", "PHONE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "kokDisplayId", "username", "bio", "email", "onlineStatus",
+        "followersCount", "followingCount", "coins", "vipTier", "lastDailyClaimAt",
+        "authProvider", "createdAt", "updatedAt"
+      ]
+    },
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Non-PII public profile projection used for user search, room presence, and chat headers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "kokDisplayId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUri": { "type": "string" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "BUSY", "OFFLINE"] },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "vipTier": { "type": "string", "enum": ["NONE", "VIP", "SVIP"] },
+        "authProvider": { "type": "string", "enum": ["GOOGLE", "PHONE"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "kokDisplayId", "username", "usernameLower", "bio", "onlineStatus",
+        "followersCount", "followingCount", "vipTier", "authProvider", "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Per-user coin ledger entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Per-user inbox notification.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "type": { "type": "string", "enum": ["MESSAGE", "FRIEND_REQUEST", "ROOM_INVITE", "ROOM_ACTIVITY", "ACCOUNT_UPDATE"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "senderId", "type", "title", "body", "isRead", "createdAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Shared live voice chat room metadata.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "topic": { "type": "string" },
+        "coverUri": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerKokDisplayId": { "type": "string" },
+        "ownerAvatarUri": { "type": "string" },
+        "isPrivate": { "type": "boolean" },
+        "passwordHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "onlineCount": { "type": "integer" },
+        "rocketCoins": { "type": "integer" },
+        "rocketLevel": { "type": "integer" },
+        "status": { "type": "string", "enum": ["LIVE", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId", "name", "description", "category", "topic", "coverUri",
+        "ownerId", "ownerName", "isPrivate", "onlineCount", "rocketCoins",
+        "rocketLevel", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Unique room membership record keyed by userId inside a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "userId": { "type": "string" },
+        "kokDisplayId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarUri": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "MEMBER"] },
+        "isMutedBySelf": { "type": "boolean" },
+        "isMutedByHost": { "type": "boolean" },
+        "isSpeaking": { "type": "boolean" },
+        "seatIndex": { "type": "integer" },
+        "vipTier": { "type": "string", "enum": ["NONE", "VIP", "SVIP"] },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId", "userId", "kokDisplayId", "username", "role",
+        "isMutedBySelf", "isMutedByHost", "isSpeaking", "seatIndex",
+        "vipTier", "joinedAt", "updatedAt"
+      ]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Real-time text or system gift message in a voice room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "FriendRelation": {
+      "title": "FriendRelation",
+      "description": "Friend request or accepted relation between two users.",
+      "type": "object",
+      "properties": {
+        "relationId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "requesterId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["relationId", "participantUids", "requesterId", "receiverId", "status", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Private 1-to-1 message between two users.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "participantUids", "senderId", "receiverId", "text", "isRead", "createdAt"]
+    },
+    "GreedyBetHistory": {
+      "title": "GreedyBetHistory",
+      "description": "Resolved mini-game round record for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "gameName": { "type": "string" },
+        "winningOption": { "type": "string" },
+        "winningMultiplier": { "type": "integer" },
+        "betsSummary": { "type": "string" },
+        "totalBetCoins": { "type": "integer" },
+        "payoutCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "roomId", "gameName", "winningOption", "winningMultiplier",
+        "betsSummary", "totalBetCoins", "payoutCoins", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user account and wallet" },
+    "/users/{userId}/wallet_transactions/{txId}": { "schema": { "$ref": "#/entities/WalletTransaction" }, "description": "User coin transactions" },
+    "/users/{userId}/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications" },
+    "/public_users/{userId}": { "schema": { "$ref": "#/entities/PublicUser" }, "description": "Public directory of users" },
+    "/rooms/{roomId}": { "schema": { "$ref": "#/entities/Room" }, "description": "Live voice chat rooms" },
+    "/rooms/{roomId}/members/{memberId}": { "schema": { "$ref": "#/entities/RoomMember" }, "description": "Unique active members and seats" },
+    "/rooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/RoomMessage" }, "description": "Live room chat messages" },
+    "/friend_relations/{relationId}": { "schema": { "$ref": "#/entities/FriendRelation" }, "description": "Friend relationships" },
+    "/direct_messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Private direct messages" },
+    "/greedy_bet_history/{betId}": { "schema": { "$ref": "#/entities/GreedyBetHistory" }, "description": "Mini-game bet history" }
+  }
+}
